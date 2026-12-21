@@ -91,9 +91,15 @@ Emergency response in hospitality and urban environments is often hindered by de
 
 👉 https://sahayeta-app.vercel.app/
 
-### 📱 Mobile App (Expo Build)
+### 📱 Android preview
 
-👉 https://expo.dev/accounts/dhruvparashar05/projects/mobile-app/builds/23cc32d6-45c0-41f2-97ce-a5f42ec156a5
+[Open Android builds](https://github.com/rudrakshyash1/SahayetaApp/actions/workflows/android-preview.yml)
+
+Sign in to GitHub, open a successful run, and download **Sahayeta-Android** from Artifacts. Extract the ZIP to find `Sahayeta-preview.apk`. The test build uses the Expo template debug key and runs independently of Expo Go. It is for ARM Android phones and is unsuitable for store release.
+
+This demo does not send SOS alerts or contact responders. It uses a separate package, `com.rudrakshyash1.sahayeta`, so it can coexist with the original app.
+
+Repository maintainers can select **Run workflow** on `main` to build a fresh APK when the artifact expires or the app changes.
 
 ---
 
@@ -115,8 +121,8 @@ Emergency response in hospitality and urban environments is often hindered by de
 ### 1️⃣ Clone Repository
 
 ```bash
-git clone https://github.com/your-username/sahayeta-app.git
-cd sahayeta-app
+git clone https://github.com/rudrakshyash1/SahayetaApp.git
+cd SahayetaApp
 ```
 
 ---
@@ -139,7 +145,18 @@ npm install
 npm start
 ```
 
-Scan QR using **Expo Go**
+Scan the QR code with an Expo Go client compatible with SDK 54.
+
+For a separate Expo-hosted build, run these commands from `mobile-app` in your own terminal. Check that `whoami` shows your Expo account before creating the new project.
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest whoami
+npx eas-cli@latest init
+npx eas-cli@latest build --platform android --profile preview
+```
+
+Commit the new project ID in `app.json` after linking. Keep account tokens and signing credentials private.
 
 ---
 
@@ -187,9 +204,11 @@ VITE_GOOGLE_MAPS_API_KEY=your_maps_key
 
 ---
 
-## 👨‍💻 Author
+## Maintainer and credits
 
-**Dhruv**
+**Rudraksh Singh** maintains this version and its Android builds.
+
+Original project by **Dhruv Parashar**.
 Engineering Student | Developer
 
 ---

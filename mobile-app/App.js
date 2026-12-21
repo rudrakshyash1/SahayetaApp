@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
   StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, 
-  ScrollView, Modal, TextInput, FlatList, Alert 
+  ScrollView, Modal, TextInput, FlatList, Alert, Platform 
 } from 'react-native';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,6 +11,7 @@ import {
   Info, BookOpen, Trash2, X, ChevronRight 
 } from 'lucide-react-native';
 
+const notifyUser = (title, message) => Platform.OS === 'web' ? window.alert(title + '\n' + message) : Alert.alert(title, message);
 const STORAGE_KEY = '@sahayeta_contacts';
 
 export default function App() {
@@ -64,11 +65,11 @@ export default function App() {
 
   const handleAddContact = () => {
     if (!newName || !newPhone) {
-      Alert.alert('Error', 'Please enter both name and phone number.');
+      notifyUser('Error', 'Please enter both name and phone number.');
       return;
     }
     if (contacts.length >= 5) {
-      Alert.alert('Limit Reached', 'You can only add up to 5 contacts.');
+      notifyUser('Limit Reached', 'You can only add up to 5 contacts.');
       return;
     }
     
@@ -77,7 +78,7 @@ export default function App() {
     setNewName('');
     setNewPhone('');
     setModalVisible(null);
-    Alert.alert('Success', 'Contact added successfully.');
+    notifyUser('Success', 'Contact added successfully.');
   };
 
   const handleDeleteContact = (id) => {
@@ -87,7 +88,7 @@ export default function App() {
 
   const handleSOS = async () => {
     if (demo) {
-      Alert.alert('Demo only', 'No alert was sent. This preview is disconnected from emergency services.');
+      notifyUser('Demo only', 'No alert was sent. This preview is disconnected from emergency services.');
       return;
     }
     try {
@@ -108,12 +109,12 @@ export default function App() {
       await createEmergencyAlert(alertData);
       
       setStatus('success');
-      Alert.alert('SOS Sent', 'Alert saved to the dashboard. No dispatch has been confirmed.');
+      notifyUser('SOS Sent', 'Alert saved to the dashboard. No dispatch has been confirmed.');
       
       setTimeout(() => setStatus('idle'), 3000);
     } catch (error) {
       console.error(error);
-      Alert.alert('Error', 'Failed to send alert. Check location permissions and your connection.');
+      notifyUser('Error', 'Failed to send alert. Check location permissions and your connection.');
       setStatus('idle');
     }
   };
@@ -292,7 +293,7 @@ export default function App() {
                 onChangeText={setCustomMessage}
               />
               <TouchableOpacity style={styles.saveBtn} onPress={() => {
-                Alert.alert('Saved', 'Custom message saved.');
+                notifyUser('Saved', 'Custom message saved.');
                 setModalVisible(null);
               }}>
                 <Text style={styles.saveBtnText}>Save Message</Text>

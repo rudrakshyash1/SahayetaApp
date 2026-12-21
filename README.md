@@ -91,6 +91,12 @@ Emergency response in hospitality and urban environments is often hindered by de
 
 👉 https://sahayeta-app.vercel.app/
 
+### 📱 Mobile App (Live Demo)
+
+[Try SahayetaApp in your browser](https://sahayeta-mobile-rudraksh.vercel.app/)
+
+No installation required. This demo does not transmit alerts or contact emergency services.
+
 ### 📱 Android preview
 
 [Open Android builds](https://github.com/rudrakshyash1/SahayetaApp/actions/workflows/android-preview.yml)

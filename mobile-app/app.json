@@ -1,18 +1,19 @@
 {
   "expo": {
-    "name": "mobile-app",
-    "slug": "mobile-app",
+    "name": "SahayetaApp",
+    "slug": "sahayeta-rudraksh",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "mobileapp",
+    "scheme": "sahayetarudraksh",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rudrakshyash1.sahayeta"
     },
     "android": {
-      "package": "com.sahayeta.app",
+      "package": "com.rudrakshyash1.sahayeta",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -46,10 +47,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "52364f8c-ce14-4d0b-9600-fba3523bcb2f"
-      }
+      "router": {}
     }
   }
 }

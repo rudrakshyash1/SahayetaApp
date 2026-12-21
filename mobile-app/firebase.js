@@ -11,8 +11,8 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+export const demo = !firebaseConfig.projectId || !firebaseConfig.apiKey || !firebaseConfig.appId;
+const db = demo ? null : getFirestore(initializeApp(firebaseConfig));
 
 // Create an emergency alert in Firestore
 export const createEmergencyAlert = async (alertData) => {

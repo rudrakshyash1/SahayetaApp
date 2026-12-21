@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createEmergencyAlert } from './firebase';
+import { demo, createEmergencyAlert } from './firebase';
 import { 
   Power, Plus, Users, PhoneCall, Edit3, 
   Info, BookOpen, Trash2, X, ChevronRight 
@@ -33,6 +33,7 @@ export default function App() {
 
   useEffect(() => {
     loadContacts();
+    if (demo) return;
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
@@ -85,19 +86,15 @@ export default function App() {
   };
 
   const handleSOS = async () => {
+    if (demo) {
+      Alert.alert('Demo only', 'No alert was sent. This preview is disconnected from emergency services.');
+      return;
+    }
     try {
       setStatus('loading');
       
-      let lat = 37.7749;
-      let lng = -122.4194;
-
-      try {
-        let loc = await Location.getCurrentPositionAsync({ timeout: 5000 });
-        lat = loc.coords.latitude;
-        lng = loc.coords.longitude;
-      } catch (locationError) {
-        console.warn('Location unavailable, using fallback coordinates.', locationError);
-      }
+      const loc = await Location.getCurrentPositionAsync({});
+      const { latitude: lat, longitude: lng } = loc.coords;
 
       const alertData = {
         type: 'Emergency',
@@ -111,12 +108,12 @@ export default function App() {
       await createEmergencyAlert(alertData);
       
       setStatus('success');
-      Alert.alert('SOS Sent', 'Your emergency alert has been broadcasted successfully.');
+      Alert.alert('SOS Sent', 'Alert saved to the dashboard. No dispatch has been confirmed.');
       
       setTimeout(() => setStatus('idle'), 3000);
     } catch (error) {
       console.error(error);
-      Alert.alert('Error', 'Failed to send alert. Check your connection.');
+      Alert.alert('Error', 'Failed to send alert. Check location permissions and your connection.');
       setStatus('idle');
     }
   };
@@ -125,6 +122,7 @@ export default function App() {
   const renderHeader = () => (
     <View style={styles.header}>
       <Text style={styles.headerTitle}>SahayetaApp</Text>
+      <Text style={{ color: '#64748b', fontSize: 13 }}>Rudraksh Singh{demo ? ' · Demo only' : ''}</Text>
     </View>
   );
 
@@ -137,7 +135,7 @@ export default function App() {
     >
       <View style={styles.sosTextWrapper}>
         <Text style={styles.sosTitle}>{status === 'loading' ? 'Sending...' : status === 'success' ? 'Alert Sent!' : 'Emergency Mode'}</Text>
-        <Text style={styles.sosSubtitle}>Send instant SOS with location</Text>
+        <Text style={styles.sosSubtitle}>{demo ? 'Test only · No alert will be sent' : 'Send SOS to dashboard'}</Text>
       </View>
       <View style={styles.sosIconWrapper}>
         {status === 'loading' ? (
@@ -284,7 +282,7 @@ export default function App() {
           {modalVisible === 'message' && (
             <View style={styles.modalBody}>
               <Text style={styles.modalTitle}>SOS Message</Text>
-              <Text style={styles.modalSubtitle}>This message will be sent to your contacts along with your location.</Text>
+              <Text style={styles.modalSubtitle}>This draft is not sent to contacts.</Text>
               <TextInput 
                 style={[styles.input, { height: 100, textAlignVertical: 'top' }]} 
                 multiline
@@ -309,7 +307,7 @@ export default function App() {
               <ScrollView style={{ marginTop: 10 }}>
                 <Text style={styles.guidelineText}>1. Stay Calm: Try to remain as calm as possible to assess the situation.</Text>
                 <Text style={styles.guidelineText}>2. Find Safe Location: Move away from immediate danger if it is safe to do so.</Text>
-                <Text style={styles.guidelineText}>3. Press SOS: Use the Emergency Mode button at the top to instantly alert authorities and contacts.</Text>
+                <Text style={styles.guidelineText}>3. Press SOS: This app does not contact authorities or your contacts.</Text>
                 <Text style={styles.guidelineText}>4. Wait for Help: Do not confront attackers or put yourself in further risk.</Text>
                 <Text style={styles.guidelineText}>5. Keep Phone On: Ensure your phone stays powered on and the app has location access.</Text>
               </ScrollView>

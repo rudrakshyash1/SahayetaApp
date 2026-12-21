@@ -20,8 +20,8 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+export const demo = !firebaseConfig.projectId || !firebaseConfig.apiKey || !firebaseConfig.appId;
+const db = demo ? null : getFirestore(initializeApp(firebaseConfig));
 
 const MOCK_STAFF = ['Security Guard A', 'Nurse Betty', 'Officer Chen', 'Dr. Smith'];
 
